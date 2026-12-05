@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Future of Mining Summit 2027</title>
 <meta name="description" content="Botswana's largest private sector organised business conference. Gaborone, June 2027. Organised by The Projects Magazine.">
+<link rel="preload" as="image" href="assets/l-projects-w.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hall.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/tile-projects.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,8 +45,9 @@ a{color:inherit}
 @keyframes wave{from{-webkit-mask-position:130% 0;mask-position:130% 0}to{-webkit-mask-position:-30% 0;mask-position:-30% 0}}
 .heroEdge{position:absolute;top:0;right:0;bottom:0;width:62%;background:var(--line);
   clip-path:polygon(22% 0,100% 0,100% 100%,0% 100%);z-index:3}
-.heroPhoto{position:absolute;top:0;right:0;bottom:0;width:62%;
-  background:url(assets/hall.jpg) 60% 22%/cover no-repeat;
+.heroPhoto img{width:100%;height:100%;object-fit:cover;object-position:60% 22%;display:block}
+.heroPhoto{position:absolute;top:0;right:0;bottom:0;width:62%;overflow:hidden;
+  background:var(--navy2);
   clip-path:polygon(calc(22% + 4px) 0,100% 0,100% 100%,4px 100%);z-index:4}
 .hero .wrap{position:relative;z-index:5;display:flex;flex-direction:column;width:min(1200px,92vw);margin:0 auto;padding:clamp(1.8rem,3.5vw,2.6rem) 0 clamp(2rem,4vw,3rem)}
 
@@ -64,22 +68,25 @@ h1 em{font-style:normal;color:var(--gold)}
 .meta div{display:flex;align-items:center;gap:.5rem}
 .meta svg{width:16px;height:16px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.7}
 
-.card{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(1.4rem,2.2vw,1.9rem);box-shadow:0 24px 60px rgba(2,12,40,.4)}
-.card h2{font-size:1.5rem;font-weight:700}
-.card .goldbar{width:54px;height:3px;background:var(--gold);margin:.7rem 0 .8rem}
-.card .sub{font-size:.86rem;color:var(--grey);margin:0 0 1.1rem;line-height:1.45}
-.fld{margin-bottom:.8rem}
-.fld label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem}
+.card{justify-self:end;width:100%;max-width:380px;color:#fff;border-radius:18px;padding:clamp(1.1rem,1.6vw,1.4rem);
+  background:rgba(11,33,85,.28);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.14),0 20px 50px rgba(2,12,40,.35)}
+.card h2{font-size:1.25rem;font-weight:700}
+.card .goldbar{width:44px;height:3px;background:var(--gold);margin:.55rem 0 .65rem}
+.card .sub{font-size:.8rem;color:#D3DEF2;margin:0 0 .85rem;line-height:1.45}
+.fld{margin-bottom:.6rem}
+.fld label{display:block;font-size:.74rem;font-weight:500;margin-bottom:.25rem;color:#E6EDF9}
 .ip{position:relative}
-.ip svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:#9AA6BC;fill:none;stroke-width:1.7}
-.ip input,.ip select{width:100%;padding:.68rem .7rem .68rem 2.1rem;border:1px solid #E2E6EE;background:#F7F8FB;border-radius:9px;font:inherit;font-size:.9rem;color:var(--ink)}
-.ip input::placeholder{color:#A4AFC4}
-.ip input:focus,.ip select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(23,102,214,.12)}
+.ip svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:#C3D1EC;fill:none;stroke-width:1.7}
+.ip input,.ip select{width:100%;padding:.55rem .6rem .55rem 2rem;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.1);border-radius:9px;font:inherit;font-size:.85rem;color:#fff}
+.ip select option{color:var(--ink)}
+.ip input::placeholder{color:rgba(255,255,255,.55)}
+.ip input:focus,.ip select:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.16);box-shadow:0 0 0 3px rgba(229,168,38,.2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.rsvp{width:100%;margin-top:.6rem;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:.9rem;font:inherit;font-weight:600;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:background .18s}
+.rsvp{width:100%;margin-top:.5rem;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:.72rem;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:background .18s}
 .rsvp:hover{background:#1257BC}
-.priv{display:flex;align-items:flex-start;justify-content:center;gap:.45rem;margin:.8rem 0 0;font-size:.75rem;color:var(--grey);line-height:1.4;text-align:center}
-.priv svg{width:13px;height:13px;flex:none;margin-top:3px;stroke:#9AA6BC;fill:none;stroke-width:1.8}
+.priv{display:flex;align-items:flex-start;justify-content:center;gap:.45rem;margin:.65rem 0 0;font-size:.72rem;color:#C3D1EC;line-height:1.4;text-align:center}
+.priv svg{width:13px;height:13px;flex:none;margin-top:3px;stroke:#C3D1EC;fill:none;stroke-width:1.8}
 
 @media(max-width:1000px){
   .hero{display:block;min-height:0}
@@ -89,7 +96,7 @@ h1 em{font-style:normal;color:var(--gold)}
   .heroPhoto{width:100%;height:230px;bottom:auto;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
     .hero .wrap{padding-top:250px}
   .lede{max-width:none}
-  .card{max-width:520px}
+  .card{max-width:420px;justify-self:start}
 }
 @media(max-width:430px){.two{grid-template-columns:1fr}.logos .sep{display:none}.logos{gap:1.1rem}}
 
@@ -192,7 +199,7 @@ body.ready .hero .d5{animation-delay:.6s}
 </head>
 <body>
 <div id="intro">
-  <img src="assets/l-projects-w.png" alt="The Projects Magazine">
+  <img id="intrologo" src="assets/l-projects-w.png" alt="The Projects Magazine" fetchpriority="high" width="320" height="106">
   <div class="track"><i></i></div>
 </div>
 <div id="progress"></div>
@@ -200,7 +207,7 @@ body.ready .hero .d5{animation-delay:.6s}
 <div class="hero">
   <div class="wave"></div>
   <div class="heroEdge"></div>
-  <div class="heroPhoto" role="img" aria-label="Delegates in the main hall at the Future of Mining Summit 2026"></div>
+  <div class="heroPhoto"><img src="assets/hall.jpg" alt="Delegates in the main hall at the Future of Mining Summit 2026" fetchpriority="high" decoding="async" width="950" height="1235"></div>
   
   <div class="wrap">
 
@@ -370,7 +377,7 @@ body.ready .hero .d5{animation-delay:.6s}
     <h2 class="sec">2026 sponsors and partners</h2>
     <div class="secrule"></div>
     <p class="intro">Sponsorship and exhibition packages for 2027 open with the programme.</p>
-    <div class="wall"><img src="assets/sponsors.jpg" alt="Wall of 2026 sponsors and partners including DTC Botswana, Debswana, Sandfire, Morupule Coal Mine, Standard Chartered, BTC, First Capital Bank, MMG Khoemacau, Absa, De Beers Group, Epiroc, Orange, Old Mutual, BDC, Komatsu, Jindal Power, Sandvik and CEDA"></div>
+    <div class="wall"><img loading="lazy" decoding="async" width="1150" height="1336" src="assets/sponsors.jpg" alt="Wall of 2026 sponsors and partners including DTC Botswana, Debswana, Sandfire, Morupule Coal Mine, Standard Chartered, BTC, First Capital Bank, MMG Khoemacau, Absa, De Beers Group, Epiroc, Orange, Old Mutual, BDC, Komatsu, Jindal Power, Sandvik and CEDA"></div>
   </div>
 </section>
 
@@ -379,7 +386,7 @@ body.ready .hero .d5{animation-delay:.6s}
     <h2 class="sec">2026 exhibitors</h2>
     <div class="secrule"></div>
     <p class="intro">Over a hundred stands ran across both days.</p>
-    <div class="wall"><img src="assets/exhibitors.jpg" alt="Wall of 2026 exhibitors including Standard Chartered, Komatsu, Debswana, Sandfire, Chryso, Geoflux, Sandvik, Hatch, Air Liquide, Franklin Electric, Epiroc, SGS and many more"></div>
+    <div class="wall"><img loading="lazy" decoding="async" width="1150" height="1323" src="assets/exhibitors.jpg" alt="Wall of 2026 exhibitors including Standard Chartered, Komatsu, Debswana, Sandfire, Chryso, Geoflux, Sandvik, Hatch, Air Liquide, Franklin Electric, Epiroc, SGS and many more"></div>
     <p class="note">Stand bookings for 2027 open with the programme.</p>
   </div>
 </section>
@@ -412,8 +419,8 @@ document.getElementById('f').addEventListener('submit',function(ev){
   ev.preventDefault();
   var n=document.getElementById('n'),o=document.getElementById('o'),e=document.getElementById('e'),note=document.getElementById('pn');
   var ok=n.value.trim()&&o.value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.value);
-  if(!ok){note.style.color='#C0392B';note.textContent='Add your name, organisation and a valid email address, then register again.';return}
-  note.style.color='#1E7A43';
+  if(!ok){note.style.color='#FFB4A8';note.textContent='Add your name, organisation and a valid email address, then register again.';return}
+  note.style.color='#9BE3B4';
   note.textContent='Thank you '+n.value.trim()+'. A confirmation goes to '+e.value+' with the programme and venue details.';
   ev.target.querySelector('.rsvp').textContent='Registered';
 });
@@ -425,7 +432,12 @@ document.getElementById('f').addEventListener('submit',function(ev){
   function go(){ if(!intro) return; intro.classList.add('done'); document.body.classList.add('ready');
     setTimeout(function(){ intro.remove() },1200) }
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.body.classList.add('ready'); if(intro) intro.remove(); }
-  else { setTimeout(go,3000) }
+  else {
+    var img=document.getElementById('intrologo');
+    var start=function(){ setTimeout(go,3000) };
+    if(img && !img.complete){ img.addEventListener('load',start,{once:true}); img.addEventListener('error',start,{once:true}); setTimeout(start,1200) }
+    else { start() }
+  }
 })();
 
 // scroll reveals
