@@ -220,6 +220,19 @@ body.ready .hero .d5{animation-delay:.6s}
   .secrule,.rule,.goldbar{transform:none}
   .logos img{opacity:1}
 }
+
+/* zoomable logo walls */
+.wall img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:1000;background:rgba(6,16,38,.94);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#lb.open{display:block}
+#lb .stage{min-height:100%;display:flex;align-items:flex-start;justify-content:center;padding:64px 12px 24px}
+#lb img{display:block;height:auto;background:#fff;border-radius:4px}
+#lbbar{position:fixed;top:10px;right:10px;left:10px;display:flex;justify-content:flex-end;gap:8px;z-index:1001}
+#lbbar button{width:42px;height:42px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;
+  font-size:1.15rem;font-weight:600;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#lbbar button:hover{background:rgba(255,255,255,.26)}
+#lbhint{position:fixed;left:14px;top:22px;color:#C3D1EC;font-size:.82rem;z-index:1001}
+@media(max-width:620px){#lbhint{display:none}}
 </style>
 </head>
 <body>
@@ -418,6 +431,16 @@ body.ready .hero .d5{animation-delay:.6s}
   </div>
 </section>
 
+<div id="lb" aria-hidden="true">
+  <div id="lbhint">Drag to move. Use the buttons or double click to zoom.</div>
+  <div id="lbbar">
+    <button type="button" id="lbout" aria-label="Zoom out">&minus;</button>
+    <button type="button" id="lbin" aria-label="Zoom in">+</button>
+    <button type="button" id="lbclose" aria-label="Close">&times;</button>
+  </div>
+  <div class="stage"><img id="lbimg" alt=""></div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="fg">
@@ -485,6 +508,45 @@ document.getElementById('f').addEventListener('submit',function(ev){
     bar.style.transform='scaleX('+p+')'; tick=false }
   addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd) } },{passive:true});
   upd();
+})();
+
+// tap a logo wall to open it full screen and zoom
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lbimg'), stage=lb.querySelector('.stage');
+  var steps=[100,160,240,360], i=0, lastFocus=null;
+  function apply(){ img.style.width=steps[i]+'%'; img.style.maxWidth=steps[i]===100?'100%':'none' }
+  function open(src,alt){
+    lastFocus=document.activeElement;
+    img.src=src; img.alt=alt||''; i=0; apply();
+    lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden'; document.getElementById('lbclose').focus();
+  }
+  function close(){
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow=''; img.removeAttribute('src');
+    if(lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('.wall img').forEach(function(el){
+    el.setAttribute('role','button'); el.setAttribute('tabindex','0');
+    el.addEventListener('click',function(){ open(el.currentSrc||el.src, el.alt) });
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(el.currentSrc||el.src, el.alt) } });
+  });
+  document.getElementById('lbin').addEventListener('click',function(){ if(i<steps.length-1){i++;apply()} });
+  document.getElementById('lbout').addEventListener('click',function(){ if(i>0){i--;apply()} });
+  document.getElementById('lbclose').addEventListener('click',close);
+  stage.addEventListener('dblclick',function(){ i=(i+1)%steps.length; apply() });
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target===stage) close() });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='+'||e.key==='='){ if(i<steps.length-1){i++;apply()} }
+    if(e.key==='-'){ if(i>0){i--;apply()} }
+  });
+  // drag to pan
+  var down=false,sx=0,sy=0,sl=0,st=0;
+  lb.addEventListener('pointerdown',function(e){ if(e.target!==img) return; down=true;sx=e.clientX;sy=e.clientY;sl=lb.scrollLeft;st=lb.scrollTop; img.style.cursor='grabbing' });
+  lb.addEventListener('pointermove',function(e){ if(!down) return; lb.scrollLeft=sl-(e.clientX-sx); lb.scrollTop=st-(e.clientY-sy) });
+  addEventListener('pointerup',function(){ down=false; img.style.cursor='' });
 })();
 </script>
 </body>
