@@ -151,13 +151,9 @@ h2.sec{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700}
 .session ul{margin:0;padding-left:1.1rem;color:var(--grey);font-size:.93rem}
 .session li{margin-bottom:.4rem}
 
-.wall{margin-top:2rem;background:#fff}
-.swipe{display:none;font-size:.82rem;color:var(--grey);margin:.6rem 0 0}
-@media(max-width:760px){
-  .wall{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-  .wall img{min-width:760px;max-width:none}
-  .swipe{display:block}
-}
+.wall{margin-top:1.4rem;background:#fff;display:flex;justify-content:center;padding:.6rem}
+.wall img{width:auto;height:auto;max-width:100%;max-height:clamp(240px,38vh,460px);object-fit:contain}
+.swipe{font-size:.82rem;color:var(--grey);margin:.6rem 0 0}
 .note{font-size:.85rem;color:var(--grey);margin-top:1rem}
 .dark .note{color:#9FB3D8}
 
@@ -415,7 +411,7 @@ body.ready .hero .d5{animation-delay:.6s}
     <h2 class="sec">2026 sponsors and partners</h2>
     <div class="secrule"></div>
     <p class="intro">Sponsorship and exhibition packages for 2027 open with the programme.</p>
-    <p class="swipe">Swipe across to see every sponsor.</p>
+    <p class="swipe">Tap the wall to open it and zoom in.</p>
     <div class="wall"><img loading="lazy" decoding="async" width="1150" height="1336" src="assets/sponsors.jpg" alt="Wall of 2026 sponsors and partners including DTC Botswana, Debswana, Sandfire, Morupule Coal Mine, Standard Chartered, BTC, First Capital Bank, MMG Khoemacau, Absa, De Beers Group, Epiroc, Orange, Old Mutual, BDC, Komatsu, Jindal Power, Sandvik and CEDA"></div>
   </div>
 </section>
@@ -425,7 +421,7 @@ body.ready .hero .d5{animation-delay:.6s}
     <h2 class="sec">2026 exhibitors</h2>
     <div class="secrule"></div>
     <p class="intro">Over a hundred stands ran across both days.</p>
-    <p class="swipe">Swipe across to see every exhibitor.</p>
+    <p class="swipe">Tap the wall to open it and zoom in.</p>
     <div class="wall"><img loading="lazy" decoding="async" width="1150" height="1323" src="assets/exhibitors.jpg" alt="Wall of 2026 exhibitors including Standard Chartered, Komatsu, Debswana, Sandfire, Chryso, Geoflux, Sandvik, Hatch, Air Liquide, Franklin Electric, Epiroc, SGS and many more"></div>
     <p class="note">Stand bookings for 2027 open with the programme.</p>
   </div>
