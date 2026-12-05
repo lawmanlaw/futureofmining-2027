@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Future of Mining Summit 2027</title>
 <meta name="description" content="Botswana's largest private sector organised business conference. Gaborone, June 2027. Organised by The Projects Magazine.">
-<link rel="preload" as="image" href="assets/l-projects-w.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/projects-white.svg" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hall.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="assets/tile-projects.png">
+<link rel="preload" as="image" href="assets/tile.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -35,8 +35,8 @@ a{color:inherit}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;min-height:100vh;display:flex}
-.hero::before{content:"";position:absolute;inset:0;background:url(assets/tile-projects.png) repeat;background-size:140px auto;opacity:.022;pointer-events:none;z-index:1}
-.wave{position:absolute;inset:0;background:url(assets/tile-projects.png) repeat;background-size:140px auto;opacity:.16;pointer-events:none;z-index:2;
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/tile.svg) repeat;background-size:140px auto;opacity:.022;pointer-events:none;z-index:1}
+.wave{position:absolute;inset:0;background:url(assets/tile.svg) repeat;background-size:140px auto;opacity:.16;pointer-events:none;z-index:2;
   -webkit-mask-image:linear-gradient(112deg,transparent 38%,#000 50%,transparent 62%);
   mask-image:linear-gradient(112deg,transparent 38%,#000 50%,transparent 62%);
   -webkit-mask-size:260% 100%;mask-size:260% 100%;
@@ -53,6 +53,7 @@ a{color:inherit}
 
 .logos{display:flex;align-items:center;gap:clamp(.8rem,1.8vw,1.5rem);flex-wrap:wrap;max-width:640px}
 .logos img{height:clamp(24px,2.3vw,34px);width:auto}
+.logos img[src$=".svg"]{height:clamp(15px,1.5vw,22px)}
 .logos .sep{width:1px;height:28px;background:var(--gold);opacity:.75}
 
 .heroGrid{flex:1;display:grid;grid-template-columns:minmax(0,43%) minmax(0,42%);justify-content:space-between;
@@ -63,7 +64,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .lede{max-width:44ch;color:#D3DEF2;font-weight:300;font-size:clamp(1rem,1.15vw,1.12rem)}
 .mediaPartner{display:flex;align-items:center;gap:1rem;margin-top:2.4rem}
 .mediaPartner span{font-size:.82rem;font-weight:600;color:#9FB3D8}
-.mediaPartner img{height:42px}
+.mediaPartner img{height:26px}
 .meta{display:flex;flex-wrap:wrap;gap:.8rem 1.8rem;margin-top:2rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.18);font-size:.9rem;color:#D4DEF2}
 .meta div{display:flex;align-items:center;gap:.5rem}
 .meta svg{width:16px;height:16px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.7}
@@ -98,7 +99,22 @@ h1 em{font-style:normal;color:var(--gold)}
   .lede{max-width:none}
   .card{max-width:420px;justify-self:start}
 }
-@media(max-width:430px){.two{grid-template-columns:1fr}.logos .sep{display:none}.logos{gap:1.1rem}}
+@media(max-width:620px){
+  .logos{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.3rem;justify-items:center;align-items:center;
+    max-width:300px;margin:0;position:relative}
+  .logos .sep{display:none}
+  .logos img{height:30px}
+  .logos img[src$=".svg"]{height:20px}
+  .logos::before{content:"";position:absolute;left:50%;top:4%;bottom:4%;width:1px;background:var(--gold);opacity:.7}
+  .logos::after{content:"";position:absolute;top:50%;left:2%;right:2%;height:1px;background:var(--gold);opacity:.7}
+  .logos img{animation-name:cycleSoft}
+}
+@keyframes cycleSoft{
+  0%,56%{opacity:1;transform:translateY(0)}
+  66%,67%{opacity:.35;transform:translateY(-6px)}
+  78%,100%{opacity:1;transform:translateY(0)}
+}
+@media(max-width:430px){.two{grid-template-columns:1fr}}
 
 /* ---------- SECTIONS ---------- */
 section{padding:clamp(3.5rem,7vw,5.5rem) 0}
@@ -133,6 +149,12 @@ h2.sec{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700}
 .session li{margin-bottom:.4rem}
 
 .wall{margin-top:2rem;background:#fff}
+.swipe{display:none;font-size:.82rem;color:var(--grey);margin:.6rem 0 0}
+@media(max-width:760px){
+  .wall{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .wall img{min-width:760px;max-width:none}
+  .swipe{display:block}
+}
 .note{font-size:.85rem;color:var(--grey);margin-top:1rem}
 .dark .note{color:#9FB3D8}
 
@@ -149,7 +171,7 @@ footer a:hover{color:var(--gold)}
 /* ---------- intro, entrances, scroll ---------- */
 #intro{position:fixed;inset:0;z-index:999;background:var(--navy);display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:1.6rem;transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .6s ease .3s}
-#intro img{width:min(290px,56vw);opacity:0;transform:translateY(14px) scale(.96);
+#intro img{width:min(240px,52vw);height:auto;opacity:0;transform:translateY(14px) scale(.96);
   animation:introIn 1s cubic-bezier(.2,.7,.3,1) .15s forwards}
 #intro .track{width:min(290px,56vw);height:2px;background:rgba(255,255,255,.18);overflow:hidden}
 #intro .track i{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;
@@ -199,7 +221,7 @@ body.ready .hero .d5{animation-delay:.6s}
 </head>
 <body>
 <div id="intro">
-  <img id="intrologo" src="assets/l-projects-w.png" alt="The Projects Magazine" fetchpriority="high" width="320" height="106">
+  <img id="intrologo" src="assets/projects-white.svg" alt="The Projects Magazine" fetchpriority="high" width="320" height="54">
   <div class="track"><i></i></div>
 </div>
 <div id="progress"></div>
@@ -215,7 +237,7 @@ body.ready .hero .d5{animation-delay:.6s}
         <div class="logos rise d1">
       <img src="assets/l-ministry-w.png" alt="Republic of Botswana, Ministry of Minerals and Energy">
       <span class="sep"></span>
-      <img src="assets/l-projects-w.png" alt="The Projects Magazine">
+      <img src="assets/projects-white.svg" alt="The Projects Magazine">
       <span class="sep"></span>
       <img src="assets/l-dtc-w.png" alt="DTC Botswana">
       <span class="sep"></span>
@@ -229,7 +251,7 @@ body.ready .hero .d5{animation-delay:.6s}
         <p class="lede rise d3">Botswana's largest private sector organised business conference returns to Gaborone. Two days of ministerial dialogue, technical sessions and deal making across mining, energy, engineering and finance.</p>
         <div class="mediaPartner rise d4">
           <span>Organised by</span>
-          <img src="assets/l-projects-w.png" alt="The Projects Magazine">
+          <img src="assets/projects-white.svg" alt="The Projects Magazine">
         </div>
         <div class="meta rise d4">
           <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>June 2027</div>
@@ -377,6 +399,7 @@ body.ready .hero .d5{animation-delay:.6s}
     <h2 class="sec">2026 sponsors and partners</h2>
     <div class="secrule"></div>
     <p class="intro">Sponsorship and exhibition packages for 2027 open with the programme.</p>
+    <p class="swipe">Swipe across to see every sponsor.</p>
     <div class="wall"><img loading="lazy" decoding="async" width="1150" height="1336" src="assets/sponsors.jpg" alt="Wall of 2026 sponsors and partners including DTC Botswana, Debswana, Sandfire, Morupule Coal Mine, Standard Chartered, BTC, First Capital Bank, MMG Khoemacau, Absa, De Beers Group, Epiroc, Orange, Old Mutual, BDC, Komatsu, Jindal Power, Sandvik and CEDA"></div>
   </div>
 </section>
@@ -386,6 +409,7 @@ body.ready .hero .d5{animation-delay:.6s}
     <h2 class="sec">2026 exhibitors</h2>
     <div class="secrule"></div>
     <p class="intro">Over a hundred stands ran across both days.</p>
+    <p class="swipe">Swipe across to see every exhibitor.</p>
     <div class="wall"><img loading="lazy" decoding="async" width="1150" height="1323" src="assets/exhibitors.jpg" alt="Wall of 2026 exhibitors including Standard Chartered, Komatsu, Debswana, Sandfire, Chryso, Geoflux, Sandvik, Hatch, Air Liquide, Franklin Electric, Epiroc, SGS and many more"></div>
     <p class="note">Stand bookings for 2027 open with the programme.</p>
   </div>
