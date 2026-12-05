@@ -168,16 +168,15 @@ footer a:hover{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- intro, entrances, scroll ---------- */
-#intro{position:fixed;inset:0;z-index:999;background:var(--navy);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:1.6rem;transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .6s ease .3s}
-#intro img{width:min(240px,52vw);height:auto;opacity:0;transform:translateY(14px) scale(.96);
-  animation:introIn 1s cubic-bezier(.2,.7,.3,1) .15s forwards}
-#intro .track{width:min(290px,56vw);height:2px;background:rgba(255,255,255,.18);overflow:hidden}
-#intro .track i{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;
-  animation:introBar 2.3s cubic-bezier(.5,0,.2,1) .35s forwards}
-#intro.done{transform:translateY(-100%);opacity:0;pointer-events:none}
+#intro{position:fixed;inset:0;z-index:999;background:var(--navy);display:flex;align-items:center;justify-content:center;
+  will-change:clip-path,transform;clip-path:inset(0 0 0 0);
+  transition:clip-path .78s cubic-bezier(.86,0,.07,1),transform .78s cubic-bezier(.86,0,.07,1)}
+#intro img{width:min(240px,52vw);height:auto;opacity:0;transform:translateY(10px) scale(.97);
+  animation:introIn .5s cubic-bezier(.2,.75,.25,1) .05s forwards;
+  transition:opacity .4s ease,transform .6s cubic-bezier(.86,0,.07,1)}
+#intro.done{clip-path:inset(0 0 100% 0);transform:translateY(-6%)}
+#intro.done img{opacity:0;transform:translateY(-26px) scale(1.07)}
 @keyframes introIn{to{opacity:1;transform:none}}
-@keyframes introBar{to{transform:scaleX(1)}}
 
 .rise{opacity:0;transform:translateY(22px)}
 body.ready .hero .rise{animation:rise .8s cubic-bezier(.2,.7,.3,1) forwards}
@@ -234,7 +233,6 @@ body.ready .hero .d5{animation-delay:.6s}
 <body>
 <div id="intro">
   <img id="intrologo" src="assets/projects-white.svg" alt="The Projects Magazine" fetchpriority="high" width="320" height="54">
-  <div class="track"><i></i></div>
 </div>
 <div id="progress"></div>
 
@@ -476,12 +474,12 @@ document.getElementById('f').addEventListener('submit',function(ev){
 (function(){
   var intro=document.getElementById('intro');
   function go(){ if(!intro) return; intro.classList.add('done'); document.body.classList.add('ready');
-    setTimeout(function(){ intro.remove() },1200) }
+    setTimeout(function(){ intro.remove() },900) }
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.body.classList.add('ready'); if(intro) intro.remove(); }
   else {
     var img=document.getElementById('intrologo');
-    var start=function(){ setTimeout(go,3000) };
-    if(img && !img.complete){ img.addEventListener('load',start,{once:true}); img.addEventListener('error',start,{once:true}); setTimeout(start,1200) }
+    var start=function(){ setTimeout(go,820) };
+    if(img && !img.complete){ img.addEventListener('load',start,{once:true}); img.addEventListener('error',start,{once:true}); setTimeout(start,900) }
     else { start() }
   }
 })();
