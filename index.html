@@ -165,7 +165,6 @@ footer a{color:#fff;text-decoration:none}
 footer a:hover{color:var(--gold)}
 .fbot{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14);font-size:.8rem;color:#8EA3CC;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- intro, entrances, scroll ---------- */
 #intro{position:fixed;inset:0;z-index:999;background:var(--navy);display:flex;flex-direction:column;
@@ -230,10 +229,24 @@ body.ready .logos .sep{animation:sepIn .5s ease var(--ds) forwards}
 }
 
 @media(prefers-reduced-motion:reduce){
-  #intro{display:none}
-  .rise,.reveal{opacity:1;transform:none}
+  /* no travel, no looping. a short fade so the page still introduces itself */
+  #intro{transition:opacity .45s ease}
+  #intro img{animation:fadeOnly .4s ease forwards;transform:none;transition:opacity .3s ease}
+  #intro .track i{animation:introBar .5s linear .1s forwards}
+  #intro.done{clip-path:none;transform:none;opacity:0}
+  #intro.done img{transform:none}
+  .rise{opacity:0;transform:none}
+  body.ready .hero .rise{animation:fadeOnly .5s ease forwards}
+  .reveal{transform:none;transition:opacity .45s ease}
   .secrule,.rule,.goldbar{transform:none}
-  .logos img,.logos .sep{opacity:1}
+  body.ready .heroEdge,body.ready .heroPhoto img{animation:fadeOnly .5s ease backwards}
+  body.ready .logos img{animation:fadeOnly .45s ease var(--d) both}
+  .logos .sep{opacity:.75}
+  body.ready .logos .sep{animation:none}
+  .wave{animation:none;opacity:.07;-webkit-mask-image:none;mask-image:none}
+}
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
+
 }
 
 /* zoomable logo walls */
@@ -496,7 +509,13 @@ document.getElementById('f').addEventListener('submit',function(ev){
   var intro=document.getElementById('intro');
   function go(){ if(!intro) return; intro.classList.add('done'); document.body.classList.add('ready');
     setTimeout(function(){ intro.remove() },900) }
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.body.classList.add('ready'); if(intro) intro.remove(); }
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calm){
+    var li=document.getElementById('intrologo');
+    var go2=function(){ setTimeout(go,700) };
+    if(li && !li.complete){ li.addEventListener('load',go2,{once:true}); li.addEventListener('error',go2,{once:true}); setTimeout(go2,700) }
+    else { go2() }
+  }
   else {
     var img=document.getElementById('intrologo');
     var start=function(){ setTimeout(go,1250) };
