@@ -23,7 +23,10 @@ h1,h2{font-weight:700;margin:0;line-height:1.1;letter-spacing:-.02em}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gl{background:light-dark(rgba(248,249,252,.94),rgba(30,33,40,.94))}}
 #top{position:fixed;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));display:flex;gap:10px;align-items:center;pointer-events:none;z-index:3}
 #brand{pointer-events:auto;border-radius:20px;padding:8px 16px 8px 8px;display:flex;gap:12px;align-items:center}
-#brand img{height:44px;width:auto;border-radius:10px;display:block}
+#brand img{height:44px;width:auto;border-radius:10px;display:block;flex:none;object-fit:contain}
+#brand{min-width:0;flex:0 1 auto}#tools{flex:none}
+#panel.min{display:none}
+#pT[aria-pressed=true]{background:var(--ink, #1d1d1f);color:#fff}
 #brand #logo2{height:26px;border-radius:0}
 #brand h1{font-size:17px}
 #brand p{margin:1px 0 0;color:var(--mut);font-size:13px}
@@ -102,7 +105,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 @media(max-width:760px){
  :root{--blur:blur(18px) saturate(170%)}
  #brand{padding:6px 12px 6px 6px}#brand img{height:36px}#brand #logo2{height:18px}#brand p{display:none}#brand h1{font-size:15px}
- #tools{padding:5px}#find{width:84px}#tools .b{padding:10px 12px}#vTop{display:none}
+ #tools{padding:5px;gap:5px}#find{width:64px;padding:10px}#pT svg{transform:rotate(90deg)}#tools .b{font-size:14px}#tools .b{padding:10px 12px}#vTop{display:none}
  #panel{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));top:auto;width:auto;max-height:54vh;border-radius:28px}
  #grab{display:block;width:40px;height:5px;border-radius:3px;background:var(--mut);opacity:.4;margin:8px auto 0;flex:none}
  #pin{padding:12px 18px 16px}
@@ -112,7 +115,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
  .grid.h .tile{flex:0 0 84px;scroll-snap-align:start}
  #acts{padding-bottom:14px}
 }
-@media(max-width:400px){#brand h1{display:none}#brand{padding:6px}}
+@media(max-width:400px){#brand h1{display:none}#brand{padding:6px 10px 6px 6px;gap:8px}#brand img{height:30px}#brand #logo2{height:14px}#tools .b{padding:10px}}
 @media(prefers-reduced-motion:reduce){.b,#load{transition:none}}
 </style>
 </head>
@@ -125,6 +128,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
   <form id="ff" style="display:contents"><input id="find" placeholder="Stall no." aria-label="Find a stall by number" autocomplete="off"></form>
   <button class="b" id="vTop" type="button">Top view</button>
   <button class="b" id="vAll" type="button">Whole hall</button>
+  <button class="ib" id="pT" type="button" aria-label="Hide the panel" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M14.5 4.5v15"/></svg></button>
  </div>
 </div>
 <aside id="panel" class="gl"><div id="grab"></div><div id="pin"></div><div id="acts"></div></aside>
@@ -494,7 +498,7 @@ mesh(new RoundedBoxGeometry(HW + 10, .5, HD + 10, 3, .2), new THREE.MeshStandard
   const [mx] = P(GEO.labels.find(l => l[0].startsWith('Main'))[1], 0);
   mesh(BOX, mat(0xd2cdc3), mx, -.09, (HD / 2 + road) / 2 + 1, 7, .04, road - HD / 2 - 4, 0, outG, false);
   const carC = [0x8d939b, 0xd6d6d2, 0x4d5560, 0x9a7f68, 0x6b7c8f], cars = [];
-  for (let x = park[0] + 3.9, i = 0; x < park[2] - 1; x += 2.6, i++) if (i % 3 !== 1) cars.push([x, park[1] + 2.6, carC[i % carC.length]]);
+  for (let x = park[0] + 3.9, i = 0; x < park[2] - 1; x += 2.6, i++) if (i % 3 !== 1) if (Math.abs(x - mx) > 6) cars.push([x, park[1] + 2.6, carC[i % carC.length]]); // keep the main entrance clear
   cars.forEach(([x, z, c]) => { mesh(new RoundedBoxGeometry(1.8, .8, 4.3, 3, .25), mat(c), x, .32, z, 1, 1, 1, 0, outG); mesh(new RoundedBoxGeometry(1.6, .55, 2.2, 3, .22), mat(c), x, .9, z + .2, 1, 1, 1, 0, outG); });
   const tr = [], rnd = (a, b) => a + Math.random() * (b - a);
   for (let x = -HW / 2 - 6; x < HW / 2 + 8; x += rnd(6, 10)) { tr.push([x, -HD / 2 - rnd(6, 12)]); tr.push([x, road + rnd(7, 12)]); }
@@ -1042,11 +1046,15 @@ function bind(s0) {
 }
 function rotDia() { const s0 = byId[state.sel], d = $('dwrap'); if (!s0 || !d) return; const s = unitOf(s0); d.style.transform = `rotate(${Math.atan2(camera.position.x - s.cx, camera.position.z - s.cz) * 180 / Math.PI}deg)`; }
 function setSpot() { spot.intensity = 0; }
-function selectBlock(i) { Object.assign(state, {mode: 'block', block: i, sel: null, form: false, only: false}); inside = false; setSpot(null); hoverB = hoverS = -1; relayout(); focusBlock(blocks[i]); render(); snap(); pin.scrollTop = 0; }
-function selectStall(id) { const s = byId[id]; if (!s) return; Object.assign(state, {mode: 'stall', block: s.b, sel: id, form: false}); inside = false; setSpot(s); hoverB = hoverS = -1; relayout(); focus(unitOf(s), false); render(); snap(); pin.scrollTop = 0; }
+function selectBlock(i) { if (panel.classList.contains('min')) setPanel(true); Object.assign(state, {mode: 'block', block: i, sel: null, form: false, only: false}); inside = false; setSpot(null); hoverB = hoverS = -1; relayout(); focusBlock(blocks[i]); render(); snap(); pin.scrollTop = 0; }
+function selectStall(id) { const s = byId[id]; if (!s) return; if (panel.classList.contains('min')) setPanel(true); Object.assign(state, {mode: 'stall', block: s.b, sel: id, form: false}); inside = false; setSpot(s); hoverB = hoverS = -1; relayout(); focus(unitOf(s), false); render(); snap(); pin.scrollTop = 0; }
 function toHall(top) { Object.assign(state, {mode: 'hall', block: null, sel: null, form: false, only: false}); inside = false; setSpot(null); relayout(); render(); resize(); overview(top); snap(); pin.scrollTop = 0; }
 function snap() { window.claude?.hot?.snapshot?.(() => ({cfg: state.cfg, req: state.req, sel: state.sel, block: state.block, mode: state.mode, only: state.only, draft: state.draft, form: state.form, sur: state.sur})); }
 $('vAll').onclick = () => toHall(false);
+// hide the panel to see the whole 3D view, tap again (or pick a stall) to bring it back
+function setPanel(show) { panel.classList.toggle('min', !show); const b = $('pT'); b.setAttribute('aria-pressed', String(!show)); b.setAttribute('aria-label', show ? 'Hide the panel' : 'Show the panel'); resize(); if (state.mode === 'hall') overview(); }
+$('pT').onclick = () => setPanel(panel.classList.contains('min'));
+$('grab').onclick = () => setPanel(false);
 $('vTop').onclick = () => toHall(true);
 $('ff').onsubmit = e => { e.preventDefault(); const v = $('find').value.trim().toUpperCase().replace(/^D?\s*/, 'D'); if (byId[v]) { selectStall(v); $('find').value = ''; $('find').blur(); } else { $('find').value = ''; $('find').placeholder = 'Not found'; setTimeout(() => $('find').placeholder = 'Stall no.', 1600); } };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !e.target.closest('form')) { if (state.mode === 'stall') selectBlock(state.block); else if (state.mode === 'block') toHall(); } });
